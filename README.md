@@ -1,39 +1,17 @@
-# World Cup 2026 Forecasting Model
+# World Cup Forecasts
 
-An interactive tournament-analysis application that combines squad data, match forecasts, fair sportsbook-style odds, and Monte Carlo simulations in one browser experience.
+[Explore the 2026 forecast exhibit](https://jackholitza.github.io/WorldCupModel/)
 
-**[Open the live project](https://jackholitza.github.io/WorldCupModel/)**
+A June 10, 2026 snapshot of Jack Holitza’s tournament model. Browse 72 group-stage forecasts and compare expected points for 48 teams. All groups and probabilities are present in the HTML, including when JavaScript is disabled.
 
-## What it demonstrates
+## Where the numbers come from
 
-- End-to-end sports analytics product design
-- Data transformation and forecast presentation
-- Scenario modeling across the group stage and knockout bracket
-- Probability communication through fair odds and futures views
-- Cloudflare Worker and Pages integration for live matchday data
+The exhibit uses the probabilities in [fixture_model_baselines.json](WCLIVE/cache/derived/fixture_model_baselines.json). The fixture master verifies team order and group membership. Its separate odds fields belong to a different set of estimates. Historical result overlays are excluded from the exhibit.
 
-## Product features
+Expected points are the sum of three times the win probability plus the draw probability over each team’s matches. Calculations use the stored precision. Display percentages are rounded together to total 100.0%.
 
-- 48-team tournament model with a 1,248-player data layer
-- Expected starting lineups
-- Group-stage match center
-- Match forecasts and fair odds
-- Monte Carlo tournament futures
-- Interactive group and bracket machines
-- Futures and bet-slip scenario builder
-- Matchday synchronization through Cloudflare Pages Functions
+## Rebuild
 
-## Architecture
+Run `python3 exhibit/build.py` from the repository root, then open `index.html`. The builder checks the team roster, fixture identities, group pairings and probability totals before writing the exhibit. GitHub Pages serves the static files directly.
 
-The static frontend is deployable to GitHub Pages or Cloudflare Pages. Requests to `/api/games` use Cloudflare Pages Functions; the GitHub Pages deployment falls back to the hosted Worker.
-
-## Cloudflare deployment
-
-- Framework preset: None
-- Build command: blank
-- Build output directory: `/`
-- Required secret: `WORLDCUP26_TOKEN`
-
-## Portfolio context
-
-Built by [Jack Holitza](https://github.com/jackholitza), an economics graduate focused on operations, analytics, sports, and practical decision-support tools.
+The original application bundle, model caches and matchday integration remain in the repository for reference.

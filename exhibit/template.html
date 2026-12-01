@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Cup Forecasts · Jack Holitza</title>
+<meta name="description" content="Explore Jack Holitza’s pre-tournament forecasts for all 72 group matches of the 2026 World Cup.">
+<link rel="stylesheet" href="./exhibit/style.css">
+</head>
+<body>
+<a class="skip" href="#groups">Skip to group forecasts</a>
+<header><div class="wrap nav"><a class="brand" href="https://github.com/jackholitza">Jack Holitza</a><nav aria-label="Exhibit"><a href="#groups">Forecasts</a><a href="#method">Method</a></nav></div></header>
+<main class="wrap">
+<div class="hero"><div><p class="kicker">2026 tournament archive</p><h1>World Cup<br><em>forecasts.</em></h1>
+<p class="intro">How did the field look before kickoff? Explore the model’s predictions for 48 teams and all 72 group matches, frozen on {{DATE}}.</p></div>
+<section class="feature"><p class="eyebrow">Closest matchup <span>Group {{GROUP}}</span></p><h2>{{MATCH}}</h2><p>The smallest gap between two teams’ win probabilities in the group stage.</p>
+<div class="stack" aria-hidden="true">{{BAR}}</div><dl class="legend">{{LEGEND}}</dl></section></div>
+<section id="groups"><p class="kicker">Group stage</p><h2>Explore the forecasts</h2><p class="sub">Open a group to compare match odds and expected points.</p>{{PANELS}}</section>
+<section id="method" class="method"><h2>How to read the model</h2><div>
+<p>Each match has three possible outcomes over 90 minutes. The percentages come from the model’s archived pre-match forecasts. The archive preserves what the model estimated before the opening match.</p>
+<p>Expected points give a win three points and a draw one. For each team, we multiply those points by the chance of each outcome and add them across its three matches. Fractional totals describe an average across possible outcomes.</p>
+<a href="https://github.com/jackholitza/WorldCupModel/blob/main/WCLIVE/cache/derived/fixture_model_baselines.json">View the original forecast data</a> · <a href="https://github.com/jackholitza/WorldCupModel/tree/5eb9477ed1360b6d1e83c919125f2d1f47838f86">Original simulator source</a></div></section>
+</main><footer><div class="wrap nav"><span>World Cup Forecasts · 2026</span><a href="https://github.com/jackholitza">Jack’s portfolio</a></div></footer>
+</body></html>
